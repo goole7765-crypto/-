@@ -1,6 +1,7 @@
 import { initializeApp } from "https://gstatic.com";
 import { getFirestore, collection, addDoc, getDocs, query, orderBy, onSnapshot } from "https://gstatic.com";
 
+
 const app = initializeApp({
   apiKey: "AIzaSyCX-t4NhsYDUW3c5cdB-gkbHjuktCJmU",
   authDomain: "https://firebaseapp.com",
