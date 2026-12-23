@@ -15,7 +15,7 @@
     .badge { font-size: 0.78rem; background: #fff0f3; color: #ff4b6e; padding: 5px 10px; border-radius: 15px; font-weight: bold; }
     .reg-btn { font-size: 0.78rem; background: #ff4b6e; color: #fff; border: none; padding: 6px 11px; border-radius: 15px; font-weight: bold; cursor: pointer; }
     .main { flex: 1; padding: 15px; display: flex; }
-    .card { width: 100%; height: 100%; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background: linear-gradient(135deg, #ff9a9e, #fecfef); }
+    .card { width: 100%; height: 100%; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background: linear-gradient(135deg, #ff9a9e, #fecfef); transition: transform 0.25s ease, opacity 0.25s ease; }
     .info { background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); padding: 22px; }
     .name { font-size: 1.45rem; font-weight: bold; margin-bottom: 4px; }
     .job { font-size: 0.85rem; opacity: 0.9; margin-bottom: 8px; }
@@ -23,7 +23,8 @@
     .tags { display: flex; flex-wrap: wrap; gap: 5px; }
     .tag { background: rgba(255,255,255,0.25); padding: 4px 9px; border-radius: 12px; font-size: 0.75rem; }
     .bottom { padding: 14px 0 24px; display: flex; justify-content: center; gap: 25px; }
-    .c-btn { width: 58px; height: 58px; border-radius: 50%; border: none; font-size: 1.4rem; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+    .c-btn { width: 58px; height: 58px; border-radius: 50%; border: none; font-size: 1.4rem; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.12); transition: transform 0.15s; }
+    .c-btn:active { transform: scale(0.9); }
     .pass { background: #fff; color: #888; }
     .like { background: #ff4b6e; color: #fff; }
     .modal { display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.65); justify-content: center; align-items: center; z-index: 99; padding: 20px; }
@@ -100,17 +101,22 @@
 
   function render() {
     const p = profiles[idx % profiles.length];
-    document.getElementById("card").style.background = p.bg || "linear-gradient(135deg, #ff9a9e, #fecfef)";
-    document.getElementById("p-name").innerText = p.name;
-    document.getElementById("p-job").innerText = p.job || "직업 미입력";
-    document.getElementById("p-bio").innerText = p.bio || "반갑습니다!";
-    document.getElementById("p-tags").innerHTML = (p.tags || ["반가워요"]).map(t => `<span class="tag">#${t.trim()}</span>`).join("");
+    const card = document.getElementById("card");
+    card.style.opacity = "0.3";
+    setTimeout(() => {
+      card.style.background = p.bg || "linear-gradient(135deg, #ff9a9e, #fecfef)";
+      document.getElementById("p-name").innerText = p.name;
+      document.getElementById("p-job").innerText = p.job || "직업 미입력";
+      document.getElementById("p-bio").innerText = p.bio || "반갑습니다!";
+      document.getElementById("p-tags").innerHTML = (p.tags || ["반가워요"]).map(t => `<span class="tag">#${t.trim()}</span>`).join("");
+      card.style.opacity = "1";
+    }, 150);
   }
 
   const gModal = document.getElementById("guide-modal");
-  if (!localStorage.getItem("seollem_v4")) gModal.style.display = "flex";
+  if (!localStorage.getItem("seollem_v5")) gModal.style.display = "flex";
   document.getElementById("open-guide").onclick = () => gModal.style.display = "flex";
-  document.getElementById("close-guide").onclick = () => { localStorage.setItem("seollem_v4", "1"); gModal.style.display = "none"; };
+  document.getElementById("close-guide").onclick = () => { localStorage.setItem("seollem_v5", "1"); gModal.style.display = "none"; };
 
   const rModal = document.getElementById("reg-modal");
   document.getElementById("open-reg").onclick = () => rModal.style.display = "flex";
@@ -128,16 +134,15 @@
 </script>
 
 <script type="module">
-  const cdn = "https://www." + "https://gstatic.com";
-  const { initializeApp } = await import(cdn + "firebase-app.js");
-  const { getAuth, createUserWithEmailAndPassword } = await import(cdn + "firebase-auth.js");
-  const { getFirestore, collection, addDoc, getDocs, query, orderBy } = await import(cdn + "firebase-firestore.js");
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, createUserWithEmailAndPassword } from "https://gstatic.com";
+  import { getFirestore, collection, addDoc, getDocs, query, orderBy } from "https://gstatic.com";
 
   const app = initializeApp({
     apiKey: "AIzaSyCX-t4NhsYDUW3c5cdB-gkbHjuktCJmU",
-    authDomain: "dating-app-dd0bf." + "firebaseapp.com",
+    authDomain: "https://firebaseapp.com",
     projectId: "dating-app-dd0bf",
-    storageBucket: "dating-app-dd0bf." + "firebasestorage.app",
+    storageBucket: "dating-app-dd0bf.firebasestorage.app",
     messagingSenderId: "699107481551",
     appId: "1:699107481551:web:fdf77dbd4a676ac07c64ba"
   });
