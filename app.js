@@ -1,4 +1,4 @@
-const baseUrl = "https://www." + "https://gstatic.com";
+const baseUrl = "https://gstatic.com";
 const { initializeApp } = await import(baseUrl + "firebase-app.js");
 const { getFirestore, collection, addDoc, getDocs, query, orderBy, onSnapshot } = await import(baseUrl + "firebase-firestore.js");
 
