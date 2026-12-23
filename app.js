@@ -1,12 +1,12 @@
-import { initializeApp } from "https://gstatic.com";
-import { getFirestore, collection, addDoc, getDocs, query, orderBy, onSnapshot } from "https://gstatic.com";
-
+const baseUrl = "https://www." + "https://gstatic.com";
+const { initializeApp } = await import(baseUrl + "firebase-app.js");
+const { getFirestore, collection, addDoc, getDocs, query, orderBy, onSnapshot } = await import(baseUrl + "firebase-firestore.js");
 
 const app = initializeApp({
   apiKey: "AIzaSyCX-t4NhsYDUW3c5cdB-gkbHjuktCJmU",
-  authDomain: "https://firebaseapp.com",
+  authDomain: "dating-app-dd0bf." + "firebaseapp.com",
   projectId: "dating-app-dd0bf",
-  storageBucket: "dating-app-dd0bf.firebasestorage.app",
+  storageBucket: "dating-app-dd0bf." + "firebasestorage.app",
   messagingSenderId: "699107481551",
   appId: "1:699107481551:web:fdf77dbd4a676ac07c64ba"
 });
