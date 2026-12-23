@@ -9,7 +9,9 @@
     body { background-color: #f4f5f7; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
     .app-frame { width: 375px; height: 740px; background: #fff; border-radius: 32px; box-shadow: 0 12px 35px rgba(0,0,0,0.12); display: flex; flex-direction: column; overflow: hidden; position: relative; border: 4px solid #222; }
     .header { padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f0f0f0; }
+    .logo-wrap { display: flex; align-items: center; gap: 6px; }
     .logo { font-weight: bold; font-size: 1.2rem; color: #ff4b6e; }
+    .help-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #ddd; background: #f9f9f9; color: #666; font-size: 0.75rem; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; }
     .header-btns { display: flex; gap: 8px; align-items: center; }
     .badge { font-size: 0.8rem; background: #fff0f3; color: #ff4b6e; padding: 5px 10px; border-radius: 15px; font-weight: bold; }
     .reg-btn { font-size: 0.8rem; background: #ff4b6e; color: #fff; border: none; padding: 6px 12px; border-radius: 15px; font-weight: bold; cursor: pointer; }
@@ -26,19 +28,31 @@
     .btn-circle:active { transform: scale(0.92); }
     .btn-pass { background: #fff; color: #888; }
     .btn-like { background: #ff4b6e; color: #fff; }
-    .modal { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 100; padding: 20px; }
-    .modal-box { background: #fff; width: 100%; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-    .modal-box h3 { color: #ff4b6e; margin-bottom: 5px; }
+    
+    /* 공통 모달 창 */
+    .modal { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); justify-content: center; align-items: center; z-index: 100; padding: 20px; }
+    .modal-box { background: #fff; width: 100%; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .modal-box h3 { color: #ff4b6e; font-size: 1.15rem; text-align: center; }
     .modal-box input, .modal-box textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 10px; font-size: 0.9rem; }
-    .modal-actions { display: flex; gap: 8px; margin-top: 8px; }
-    .modal-actions button { flex: 1; padding: 10px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .modal-actions button { flex: 1; padding: 11px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+
+    /* 첫 사용 설명 가이드 스타일 */
+    .guide-list { display: flex; flex-direction: column; gap: 12px; margin: 6px 0; }
+    .guide-item { display: flex; align-items: flex-start; gap: 10px; background: #fff5f7; padding: 10px 12px; border-radius: 12px; }
+    .guide-icon { font-size: 1.2rem; }
+    .guide-text { font-size: 0.85rem; color: #333; line-height: 1.4; }
+    .guide-text strong { color: #ff4b6e; display: block; margin-bottom: 2px; }
   </style>
 </head>
 <body>
 
 <div class="app-frame">
   <div class="header">
-    <div class="logo">💕 설렘</div>
+    <div class="logo-wrap">
+      <div class="logo">💕 설렘</div>
+      <button class="help-btn" id="open-guide" title="이용 방법">?</button>
+    </div>
     <div class="header-btns">
       <div class="badge" id="match-count">매칭 0명</div>
       <button class="reg-btn" id="open-modal">+ 내 프로필 등록</button>
@@ -65,6 +79,41 @@
     <button class="btn-circle btn-like" id="btn-like">♥</button>
   </div>
 
+  <!-- 1. 첫 사용 설명 가이드 모달 -->
+  <div class="modal" id="guide-modal">
+    <div class="modal-box">
+      <h3>💕 설렘 이용 가이드</h3>
+      <p style="font-size:0.82rem; color:#666; text-align:center;">처음이신가요? 10초 만에 인연을 찾아보세요!</p>
+      <div class="guide-list">
+        <div class="guide-item">
+          <div class="guide-icon">📝</div>
+          <div class="guide-text">
+            <strong>1. 내 프로필 등록하기</strong>
+            오른쪽 위 <b>[+ 내 프로필 등록]</b>을 눌러 내 소개를 적으면 다른 사람 화면에 내 카드가 공개됩니다.
+          </div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-icon">💖</div>
+          <div class="guide-text">
+            <strong>2. 호감 표시하기 (✕ / ♥)</strong>
+            마음에 드는 상대가 나오면 아래 빨간 <b>♥ 버튼</b>을, 다음 사람을 보려면 <b>✕ 버튼</b>을 누르세요.
+          </div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-icon">🎉</div>
+          <div class="guide-text">
+            <strong>3. 실시간 회원 둘러보기</strong>
+            실제로 가입한 회원들의 프로필이 실시간으로 업데이트됩니다.
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button style="background:#ff4b6e; color:#fff;" id="close-guide">확인, 시작하기!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 신규 프로필 등록 모달 -->
   <div class="modal" id="signup-modal">
     <div class="modal-box">
       <h3>신규 프로필 등록</h3>
@@ -101,6 +150,17 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+
+  // 첫 방문 시 설명 가이드 자동 표시
+  const guideModal = document.getElementById("guide-modal");
+  if (!localStorage.getItem("seollem_visited")) {
+    guideModal.style.display = "flex";
+  }
+  document.getElementById("open-guide").onclick = () => { guideModal.style.display = "flex"; };
+  document.getElementById("close-guide").onclick = () => {
+    localStorage.setItem("seollem_visited", "true");
+    guideModal.style.display = "none";
+  };
 
   let profiles = [
     { name: "김서연, 26", job: "UX 디자이너 · 서울 성수동", bio: "주말에 예쁜 카페 찾아다니고 전시회 보는 걸 좋아해요. 같이 맛집 탐방하실 분!", tags: ["카페투어", "전시회", "ENFP"] }
@@ -141,55 +201,3 @@
   document.getElementById("open-modal").onclick = () => { modal.style.display = "flex"; };
   document.getElementById("close-modal").onclick = () => { modal.style.display = "none"; };
 
-  document.getElementById("submit-signup").onclick = async () => {
-    const email = document.getElementById("in-email").value.trim();
-    const pw = document.getElementById("in-pw").value.trim();
-    const name = document.getElementById("in-name").value.trim();
-    const job = document.getElementById("in-job").value.trim();
-    const bio = document.getElementById("in-bio").value.trim();
-    const tagsRaw = document.getElementById("in-tags").value.trim();
-    const status = document.getElementById("status-msg");
-
-    if (!email || !pw || !name) {
-      status.innerText = "이메일, 비밀번호, 이름은 필수입니다.";
-      return;
-    }
-
-    try {
-      status.innerText = "등록 중...";
-      await createUserWithEmailAndPassword(auth, email, pw);
-      const newProfile = {
-        name,
-        job,
-        bio,
-        tags: tagsRaw ? tagsRaw.split(",") : ["신규회원"],
-        createdAt: new Date()
-      };
-      await addDoc(collection(db, "users"), newProfile);
-      profiles.unshift(newProfile);
-      currentIndex = 0;
-      renderCard();
-      status.innerText = "";
-      modal.style.display = "none";
-      alert("🎉 프로필 등록 완료! 첫 화면 카드에 바로 반영되었습니다.");
-    } catch (err) {
-      status.innerText = "오류: " + err.message;
-    }
-  };
-
-  document.getElementById("btn-pass").onclick = () => {
-    currentIndex++;
-    renderCard();
-  };
-  document.getElementById("btn-like").onclick = () => {
-    matchCount++;
-    document.getElementById("match-count").innerText = `매칭 ${matchCount}명`;
-    alert("💖 하트를 보냈습니다!");
-    currentIndex++;
-    renderCard();
-  };
-
-  loadUsers();
-</script>
-</body>
-</html>
